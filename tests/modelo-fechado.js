@@ -77,7 +77,7 @@ export default function(data) {
 
   postUsersDuration.add(resPostUsers.timings.duration);
   postUsersReqs.add(1);
-  postUsersFailed.add(resPostUsers.status <= 200 || resPostUsers.status >= 400);
+  postUsersFailed.add(resPostUsers.status < 200 || resPostUsers.status >= 400);
   postUsersLastBodyLength.add(resPostUsers.body.length);
 
   sleep(thinkTime);
