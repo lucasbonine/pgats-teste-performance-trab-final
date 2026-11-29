@@ -82,13 +82,13 @@ jobs:
             echo '## Performance: modelo ${{ matrix.modelo }}'
             echo 'API didática executada localmente no runner. Consulte os thresholds e os artefatos desta execução.'
             echo ''
-            echo '\`\`\`text'
+            echo '~~~text'
             if [ -f reports/console.txt ]; then
               tail -n 100 reports/console.txt
             else
               echo 'A execução não chegou à etapa de testes. Consulte os logs do job.'
             fi
-            echo '\`\`\`'
+            echo '~~~'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Salvar relatório e métricas
