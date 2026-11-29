@@ -4,6 +4,17 @@ O projeto testa o cadastro de usuários, a consulta de perfil autenticado e a li
 
 O código da API testada está no repositório [ecommerce_performance_lab_api](https://github.com/tiagotaq/ecommerce_performance_lab_api).
 
+## Endpoints testados
+
+Os endpoints abaixo foram escolhidos para aplicar os conceitos pedidos no trabalho em operações de cadastro, autenticação e consulta.
+
+| Método | Endpoint | Proposta no teste |
+|---|---|---|
+| `POST` | `/auth/login` | Fazer o login uma vez no `setup` do modelo fechado e obter o token usado na consulta de perfil. |
+| `POST` | `/auth/register` | Cadastrar usuários durante a carga do modelo fechado, usando nomes da massa externa e e-mails únicos gerados a cada iteração. |
+| `GET` | `/users/me` | Consultar o perfil da conta autenticada no `setup`, reaproveitando o token do login. |
+| `GET` | `/products` | Consultar a lista de produtos no modelo aberto, com uma requisição por iteração e taxa de início controlada pelo executor. |
+
 ## Execução no Git Bash
 
 Com k6, Node.js 18 ou superior e npm instalados, abra o Git Bash na pasta `pgats-teste-performance-trab-final` e inicie a API:
