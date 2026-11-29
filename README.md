@@ -6,7 +6,7 @@ O código da API testada está no repositório [ecommerce_performance_lab_api](h
 
 ## Execução no Git Bash
 
-Com k6, Node.js 18 ou superior e npm instalados, abra o Git Bash na pasta `pgats_performance_trabalho_final` e inicie a API:
+Com k6, Node.js 18 ou superior e npm instalados, abra o Git Bash na pasta `pgats-teste-performance-trab-final` e inicie a API:
 
 ```bash
 cd ../ecommerce_performance_lab_api
@@ -14,7 +14,7 @@ npm ci
 npm start
 ```
 
-Em outro terminal Git Bash, dentro de `pgats_performance_trabalho_final`, execute um teste de cada vez:
+Em outro terminal Git Bash, dentro de `pgats-teste-performance-trab-final`, execute um teste de cada vez:
 
 ```bash
 k6 run tests/modelo-fechado.js
