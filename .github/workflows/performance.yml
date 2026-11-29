@@ -1,0 +1,101 @@
+name: Performance k6
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/**'
+      - 'helpers/**'
+      - 'data/**'
+      - '.github/workflows/performance.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  performance:
+    name: Modelo ${{ matrix.modelo }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        modelo: [aberto, fechado]
+    env:
+      BASE_URL: http://localhost:3000
+      K6_WEB_DASHBOARD: 'true'
+      K6_WEB_DASHBOARD_PERIOD: 2s
+      K6_WEB_DASHBOARD_EXPORT: reports/dashboard.html
+
+    steps:
+      - name: Checkout dos testes
+        uses: actions/checkout@v4
+
+      - name: Checkout da API didática
+        uses: actions/checkout@v4
+        with:
+          repository: tiagotaq/ecommerce_performance_lab_api
+          ref: 2aa7a155eaf4d2de665940fcfa5a9d8cfc5e3119
+          path: api
+          persist-credentials: false
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Instalar dependências da API
+        working-directory: api
+        run: npm ci
+
+      - name: Configurar k6
+        uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '2.4.0'
+
+      - name: Iniciar API local e aguardar disponibilidade
+        shell: bash
+        run: |
+          mkdir -p reports
+          (cd api && npm start) > reports/api.log 2>&1 &
+          for attempt in {1..60}; do
+            if curl --fail --silent http://localhost:3000/products > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat reports/api.log
+          exit 1
+
+      - name: Executar modelo ${{ matrix.modelo }}
+        shell: bash
+        run: |
+          set -o pipefail
+          k6 run --no-color --out json=reports/metrics.json tests/modelo-${{ matrix.modelo }}.js 2>&1 | tee reports/console.txt
+
+      - name: Publicar resumo da execução
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## Performance: modelo ${{ matrix.modelo }}'
+            echo 'API didática executada localmente no runner. Consulte os thresholds e os artefatos desta execução.'
+            echo ''
+            echo '\`\`\`text'
+            if [ -f reports/console.txt ]; then
+              tail -n 100 reports/console.txt
+            else
+              echo 'A execução não chegou à etapa de testes. Consulte os logs do job.'
+            fi
+            echo '\`\`\`'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Salvar relatório e métricas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-modelo-${{ matrix.modelo }}
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 90
