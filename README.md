@@ -4,32 +4,6 @@ O projeto testa o cadastro de usuários, a consulta de perfil autenticado e a li
 
 O código da API testada está no repositório [ecommerce_performance_lab_api](https://github.com/tiagotaq/ecommerce_performance_lab_api).
 
-## Resultado de referência
-
-Na [execução de 29/11/2026](https://github.com/lucasbonine/pgats-teste-performance-trab-final/actions/runs/46293112268), **os dois modelos atenderam a todos os thresholds**, sem falhas HTTP e com 100% dos checks aprovados.
-
-| Modelo | Requisições HTTP | Latência p95 | Falhas HTTP |
-| --- | ---: | ---: | ---: |
-| Aberto | 104 | 51,35 ms | 0% |
-| Fechado | 157 | 18,66 ms | 0% |
-
-[Consultar contexto, métricas e relatórios completos](docs/execucao-exemplo.md). Os resultados correspondem a uma API didática local no runner.
-
-## Execução automatizada e relatórios
-
-A [pipeline Performance k6](https://github.com/lucasbonine/pgats-teste-performance-trab-final/actions/workflows/performance.yml) executa os modelos aberto e fechado em jobs independentes. Cada job inicia uma instância local da API didática, em uma revisão fixa, e aplica os thresholds definidos nos testes.
-
-Para executar manualmente, abra **Actions → Performance k6 → Run workflow**. Alterações nos testes, helpers, massa ou workflow na branch `main` também iniciam a pipeline.
-
-Na página de cada execução, consulte o resumo e baixe os artefatos **k6-modelo-aberto** e **k6-modelo-fechado**. Cada um inclui:
-
-- `dashboard.html`: relatório HTML do dashboard nativo do k6.
-- `console.txt`: saída real da execução, incluindo checks, métricas e thresholds.
-- `metrics.json`: amostras das métricas para análise.
-- `api.log`: log da API local para diagnóstico.
-
-Os relatórios são guardados por 90 dias. Um threshold não atendido faz o job falhar; os artefatos são salvos também nesse caso. Esses testes avaliam uma API didática local no runner, sem representar a capacidade de um ambiente de produção.
-
 ## Endpoints testados
 
 Os endpoints abaixo foram escolhidos para aplicar os conceitos pedidos no trabalho em operações de cadastro, autenticação e consulta.
