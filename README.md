@@ -4,6 +4,21 @@ O projeto testa o cadastro de usuários, a consulta de perfil autenticado e a li
 
 O código da API testada está no repositório [ecommerce_performance_lab_api](https://github.com/tiagotaq/ecommerce_performance_lab_api).
 
+## Execução automatizada e relatórios
+
+A [pipeline Performance k6](https://github.com/lucasbonine/pgats-teste-performance-trab-final/actions/workflows/performance.yml) executa os modelos aberto e fechado em jobs independentes. Cada job inicia uma instância local da API didática, em uma revisão fixa, e aplica os thresholds definidos nos testes.
+
+Para executar manualmente, abra **Actions → Performance k6 → Run workflow**. Alterações nos testes, helpers, massa ou workflow na branch `main` também iniciam a pipeline.
+
+Na página de cada execução, consulte o resumo e baixe os artefatos **k6-modelo-aberto** e **k6-modelo-fechado**. Cada um inclui:
+
+- `dashboard.html`: relatório HTML do dashboard nativo do k6.
+- `console.txt`: saída real da execução, incluindo checks, métricas e thresholds.
+- `metrics.json`: amostras das métricas para análise.
+- `api.log`: log da API local para diagnóstico.
+
+Os relatórios são guardados por 90 dias. Um threshold não atendido faz o job falhar; os artefatos são salvos também nesse caso. Esses testes avaliam uma API didática local no runner, sem representar a capacidade de um ambiente de produção.
+
 ## Endpoints testados
 
 Os endpoints abaixo foram escolhidos para aplicar os conceitos pedidos no trabalho em operações de cadastro, autenticação e consulta.
