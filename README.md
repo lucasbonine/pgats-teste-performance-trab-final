@@ -2,6 +2,8 @@
 
 O projeto testa o cadastro de usuários, a consulta de perfil autenticado e a listagem de produtos de uma API de eCommerce. A massa tem 50 nomes e o SLO de latência é de até **400 ms**.
 
+O código da API testada está no repositório [ecommerce_performance_lab_api](https://github.com/tiagotaq/ecommerce_performance_lab_api).
+
 ## Execução no Git Bash
 
 Com k6, Node.js 18 ou superior e npm instalados, abra o Git Bash na pasta `pgats_performance_trabalho_final` e inicie a API:
